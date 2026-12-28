@@ -17,7 +17,9 @@
 
 | 插件 | 说明 |
 | --- | --- |
-| [loon/biquge521.plugin](loon/biquge521.plugin) | 笔趣阁（biquge521.com）去广告：拦截动态生成的广告脚本 |
+| [loon/biquge521.plugin](loon/biquge521.plugin) | 笔趣阁（biquge521.com）去广告：拦截动态生成的广告脚本与跟踪像素 |
+
+> 注：biquge521 的正文是站点自身体验问题（章节正文由多本书的段落拼杂而成），去广告插件不处理内容质量；在意正文干净可换 85novel（正文连贯但更新落后）或 QQ阅读官方源（后期章节付费）。
 
 ## Loon 插件安装
 
