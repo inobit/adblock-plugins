@@ -10,3 +10,9 @@
 ^https?://1xucsn8u7u\.com/ reject-200
 # 广告 payload 附带的跟踪像素域名
 ^https?://[^/]*apkcnsk\.com/ reject-200
+
+[MITM]
+# 复写仅对解密后的 https 生效；广告域名按日哈希轮换无法枚举，用宽通配保证路径可见
+# 介意解密范围可收窄为 *.biquge521.com + 已观测广告域（轮换日会漏拦）
+hostname = *.com
+skip-server-cert-verify = true
