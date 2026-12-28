@@ -1,18 +1,13 @@
 #!name=笔趣阁去广告
-#!desc=拦截 biquge521 动态生成的广告脚本与跟踪像素（覆盖每日轮换域名与全部广告位）
+#!desc=只解密主站，响应里剔除内联广告加载器；广告不产生任何请求
 #!author=inobit
 
-[Url Rewrite]
-# 广告脚本 URL 固定格式: /<13位时间戳>.<20位uuid>.<广告位id>.<随机扩展名>?rid=<时间戳>
-# reject-200 返回空 200 响应：脚本按空内容执行，且不触发加载器 onerror 的 fallback 重请求
-^https?://[^/]+/\d{13}\.[A-Za-z0-9]{20}\.\d{3,4}\.(js|json|html|shtml|xml|sxml|pdf|rtf|doc|docx|wps|odf|ppt|xps|psd|png|jpg|jpeg|webp|txt)\?rid=\d+ reject-200
-# 兜底：已观测的广告域名（每日轮换，双保险）
-^https?://1xucsn8u7u\.com/ reject-200
-# 广告 payload 附带的跟踪像素域名
-^https?://[^/]*apkcnsk\.com/ reject-200
-
 [MITM]
-# 复写仅对解密后的 https 生效；广告域名按日哈希轮换无法枚举，用宽通配保证路径可见
-# 介意解密范围可收窄为 *.biquge521.com + 已观测广告域（轮换日会漏拦）
-hostname = *.com
+# 只解密主站（www + m），广告域不需要解密：加载器被剔除后它们根本不会被请求
+hostname = *.biquge521.com
 skip-server-cert-verify = true
+
+[Script]
+# 页面响应剔除内联广告加载器 script 块（指纹：idia / 十六进制转义 idia / switch_domain_count），
+# 正文、样式、功能脚本（主题/书签等）原样保留
+http-response ^https?://(www\.|m\.)?biquge521\.com/ requires-body=1,script-path=https://raw.githubusercontent.com/inobit/adblock-plugins/main/loon/scripts/biquge-clean.js

@@ -6,7 +6,7 @@
 
 | 工具 | 插件 | 说明 |
 | --- | --- | --- |
-| Loon | [loon/biquge521.plugin](loon/biquge521.plugin) | 笔趣阁（biquge521.com）去广告：拦截动态生成的广告脚本与跟踪像素 |
+| Loon | [loon/biquge521.plugin](loon/biquge521.plugin) | 笔趣阁（biquge521.com）去广告：只解密主站，响应中剔除内联广告加载器 |
 
 ## 使用方法
 
