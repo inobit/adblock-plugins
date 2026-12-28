@@ -1,11 +1,12 @@
 #!name=笔趣阁去广告
-#!desc=拦截 biquge521 动态生成的广告脚本（覆盖每日轮换域名与全部广告位）
+#!desc=拦截 biquge521 动态生成的广告脚本与跟踪像素（覆盖每日轮换域名与全部广告位）
 #!author=inobit
 
-[Rule]
+[Url Rewrite]
 # 广告脚本 URL 固定格式: /<13位时间戳>.<20位uuid>.<广告位id>.<随机扩展名>?rid=<时间戳>
-URL-REGEX,https?://[^/]+/\d{13}\.[A-Za-z0-9]{20}\.\d{3,4}\.(js|json|html|shtml|xml|sxml|pdf|rtf|doc|docx|wps|odf|ppt|xps|psd|png|jpg|jpeg|webp|txt)\?rid=\d+,REJECT
+# reject-200 返回空 200 响应：脚本按空内容执行，且不触发加载器 onerror 的 fallback 重请求
+^https?://[^/]+/\d{13}\.[A-Za-z0-9]{20}\.\d{3,4}\.(js|json|html|shtml|xml|sxml|pdf|rtf|doc|docx|wps|odf|ppt|xps|psd|png|jpg|jpeg|webp|txt)\?rid=\d+ reject-200
 # 兜底：已观测的广告域名（每日轮换，双保险）
-DOMAIN,1xucsn8u7u.com,REJECT
+^https?://1xucsn8u7u\.com/ reject-200
 # 广告 payload 附带的跟踪像素域名
-DOMAIN-SUFFIX,apkcnsk.com,REJECT
+^https?://[^/]*apkcnsk\.com/ reject-200
